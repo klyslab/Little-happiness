@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Little Happiness</title>
+<meta name="claude:search" content="Little Happiness is a small cozy finding game. Tap to find a four-leaf clover among grass, catch a firefly in the dark, or seek five animals in a busy park, and receive a random little gift such as a kind sentence or a snack.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section id="home">
+  <h1>Little Happiness</h1>
+  <button class="card" id="goClover"><span>♡♡♡♡</span><b class="label">Garden: catch a four-leaf clover</b></button>
+  <button class="card night-card" id="goFire"><span>☆</span><b class="label">Firefly: Finding Light in the Dark</b></button>
+  <button class="card" id="goSeek"><span>ʕ•ᴥ•ʔ</span><b class="label">Animals: Find 5 Animals</b></button>
+  <p id="count"></p>
+</section>
+
+<section id="clover" hidden>
+  <div class="bar"><button class="back">← Back</button><b>Garden</b><span><button id="wide">View All</button> <button id="hint">Hint</button></span></div>
+  <div id="goal"><svg viewBox="-26 -26 52 52" width="48" height="48" aria-label="Goal: Four-Leaf Clover"></svg></div>
+  <div id="meadow"><svg id="field" viewBox="0 0 1800 2200" aria-label="Large Meadow with a Four-Leaf Clover"></svg></div>
+  <p class="sub" style="margin-top:10px;font-size:14px">Find the four-leaf clover in the grass, drag the image to search</p>
+</section>
+
+<section id="fire" hidden>
+  <div class="bar"><button class="back">← Back</button><b>Firefly</b><button id="calm">Calm Down</button></div>
+  <div id="sky"></div>
+  <p class="sub" style="margin-top:10px;font-size:14px">They twinkle and flicker, aim carefully and click!</p>
+</section>
+
+<section id="seek" hidden>
+  <div class="bar"><button class="back">← Back</button><b>Find 5 Animals</b><button id="zoom">View All</button></div>
+  <div id="targets"></div>
+  <div id="scroller"><svg id="park" viewBox="0 0 1800 2200" aria-label="Many Small Animals"></svg></div>
+  <p class="sub" style="margin-top:10px;font-size:14px">Above 5 animals are hidden in the park, drag the image to search</p>
+</section>
+
+<div id="veil" hidden>
+  <div id="gift" role="dialog" aria-modal="true">
+    <p>You found a little happiness!</p>
+    <div id="icon"></div>
+    <p id="msg"></p>
+    <button id="again">Find Again</button>
+    <button id="leave">Return to Home</button>
+  </div>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
