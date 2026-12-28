@@ -153,7 +153,7 @@ function makePark(){
   preserveAspectRatio:"xMidYMid slice"}, p);
   const crowd = ["cow","deer","rabbit","squirrel","duck","panda","koala","pig","penguin","dog","cat","sheep","dinosaur","redpanda"];
   // 每次隨機揀 5 隻做目標，其餘做人群
-  const animals = crowd.filter(a => includes(a)).sort(() => Math.random() - .5);
+ const animals = crowd.filter(a => !["tree","leaves","leaf3"].includes(a)).sort(() => Math.random() - .5);
   const wanted = animals.slice(0, 5);
   const others = crowd.filter(a => !wanted.includes(a));
   const cells = [];
@@ -175,6 +175,9 @@ function makePark(){
     "redpanda": "images/redpanda.png",
     "pig": "images/pig.png",
     "cat": "images/cat.png",
+    "tree": "images/tree.png",
+    "leaves": "images/leaves.png",
+    "leaf3": "images/leaf3.png"
   };
   const put = (parent, ch, x, y, size) => {
     if (myPics[ch]) return el("image", {href:myPics[ch], x:x-size/2, y:y-size/2, width:size, height:size}, parent);
