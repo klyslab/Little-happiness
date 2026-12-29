@@ -1,27 +1,37 @@
+let lang = "en";
+const tr = (en, zh) => lang === "en" ? en : zh;
+
 // 想加禮物，就喺呢度加一行：["emoji", "句子"]
 const gifts = [
-  ["🍞","送你一個啱啱出爐嘅菠蘿包，仲熱辣辣㗎"],
-  ["🧋","一杯珍珠奶茶，甜度你話事"],
-  ["🍓","一粒超甜嘅士多啤梨"],
-  ["🍜","一碗熱湯麵，暖住個胃先"],
-  ["🍰","今日值得食件蛋糕"],
-  ["🥚","一隻流心蛋，戳穿嗰下最幸福"],
-  ["🌷","你已經做得好好㗎喇"],
-  ["☁️","慢慢嚟，都係喺度向前行緊"],
-  ["🌙","今晚早啲瞓，發個好夢"],
-  ["💧","飲啖水先，乖"],
-  ["🐱","有隻貓貓對你慢慢眨咗下眼"],
-  ["🚌","你一到站，架車就嚟"],
-  ["🌈","聽日會有件小事令你笑"],
-  ["🫂","送你一個大大嘅攬攬"]
+  ["images/cake.png","A piece of cake for you" ,"你有一塊蛋糕"],
+  ["images/camera.png","1, 2, 3, smile!","1, 2, 3, 笑!"],
+  ["images/strawberry.png","A super sweet strawberry","一個超級甜的草莓"],
+  ["images/coffee.png","A bowl of hot coffee, warming your hands","一碗熱咖啡，溫暖你的手"],
+  ["images/happypig.png","Oink! Oink!",""],
+  ["images/happysheep.png","Baa! Baa!","咩! 咩!"],
+  ["images/hugpenguin.png","A warm hug from a penguin","一個來自企鵝的溫暖抱抱"],
+  ["images/icecream.png","ice cream for you, hope it makes you happy","俾你的冰淇淋，希望它能讓你開心"],
+  ["images/rawr.png","Rawr!",""],
+  ["images/sunflower.png","A sunflower to brighten your day","一朵向日葵來照亮你的一天"],
+  ["images/teddy.png","A cute teddy bear for you","俾你的可愛熊啤啤"],
+  ["images/rainbow.png","A rainbow to brighten your day","一道彩虹來照亮你的一天"],
+  ["", "'You are a limited edition with unlimited potential.'",""],
+  ["", "'It's okay not to be okay.'",""],
+  ["", "'Be the best version of yourself.'",""],
+  ["", "'Everything will be fine.'",""],
+  ["", "'As long as you try your best, that's good enough.'",""],
+  ["", "'Even if there is a 99.9% chance it is impossible, still believe in the 0.1% possibility.'",""],
+  ["", "'Behind every cloud, the sun is still shining.'",""],
+  ["", "'Give you a biggg hug! ⊂(˶> ᵕ <˶)⊃'","俾你一個大大的抱抱! ⊂(˶> ᵕ <˶)⊃"],
 ];
 const $ = id => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
 const rnd = (a,b) => a + Math.random()*(b-a);
 let found = 0, mode = "home", flies = [], raf = 0, locked = false;
 try { found = +localStorage.getItem("lh-found") || 0; } catch(e) {}
-
-function showCount(){ $("count").textContent = found ? `Already collected ${found} little happiness` : ""; }
+function showCount(){
+  $("count").textContent = found ? tr(`Little happiness collected: ${found}`, `已經收集咗 ${found} 份小確幸`) : "";
+}
 
 function show(name){
   mode = name; locked = false;
@@ -37,9 +47,10 @@ function show(name){
 function win(){
   if (locked) return;
   locked = true;
-  const [icon, msg] = gifts[Math.floor(Math.random()*gifts.length)];
-  $("icon").textContent = icon;
-  $("msg").textContent = msg;
+  const [icon, en, zh] = gifts[Math.floor(Math.random()*gifts.length)];
+  if (icon.endsWith(".png")) $("icon").innerHTML = `<img src="${icon}" style="max-width:200px;max-height:220px">`;
+else $("icon").textContent = icon;
+  $("msg").textContent = tr(en, zh);
   found++;
   try { localStorage.setItem("lh-found", found); } catch(e) {}
   $("veil").hidden = false;
@@ -68,7 +79,7 @@ function setMeadow(fit){
   zoomedOut = fit;
   $("field").style.width = fit ? "100%" : "1800px";
   $("field").style.height = fit ? "auto" : "2200px";
-  $("wide").textContent = fit ? "Zoom In" : "View All";
+  $("wide").textContent = fit ? tr("Zoom In", "放大") : tr("View All", "睇全圖");
 }
 function makeField(){
   const f = $("field"), goal = $("goal").firstElementChild;
@@ -125,7 +136,7 @@ function makeSky(){
   let last = performance.now(), t = 0;
   (function tick(now){
     const dt = Math.min(.05, Math.max(0, (now - last)/1000 || 0)); last = now;
-    if (!locked) t += dt * (performance.now() < calmUntil ? .35 : 1);
+    if (!locked) t += dt;
     const w = sky.clientWidth - 56, h = sky.clientHeight - 56;
     flies.forEach(f => {
       const x = f.x + Math.sin(t*.5*f.s + f.p)*.14 + Math.sin(t*1.3 + f.p*2)*.04;
@@ -136,14 +147,13 @@ function makeSky(){
     raf = requestAnimationFrame(tick);
   })(last);
 }
-let calmUntil = 0;
 
 let got = 0, wide = false;
 function setZoom(fit){
   wide = fit;
   $("park").style.width = fit ? "100%" : "1800px";
   $("park").style.height = fit ? "auto" : "2200px";
-  $("zoom").textContent = fit ? "Zoom In" : "View All";
+  $("zoom").textContent = fit ? tr("Zoom In", "放大") : tr("View All", "睇全圖");
 }
 function makePark(){
   const p = $("park");
@@ -184,7 +194,7 @@ function makePark(){
     const t = el("text", {x, y, "font-size":size, "text-anchor":"middle", "dominant-baseline":"central"}, parent);
     t.textContent = ch;
   };
-  cells.forEach(([x,y]) => put(p, others[Math.floor(rnd(0,others.length))], x, y, rnd(90,100)));
+  cells.forEach(([x,y]) => put(p, others[Math.floor(rnd(0,others.length))], x, y, rnd(140,150)));
   $("targets").textContent = "";
   wanted.forEach((ch, i) => {
     const chip = document.createElement("span");
@@ -193,14 +203,14 @@ else chip.textContent = ch;
     $("targets").appendChild(chip);
     const [x,y] = spots[i];
     const g = el("g", {class:"t"}, p);
-    const ring = el("circle", {cx:x, cy:y, r:62, fill:"transparent", "stroke-width":9}, g);
-    put(g, ch, x, y, 95);
+    const ring = el("circle", {cx:x, cy:y, r:90, fill:"transparent", "stroke-width":9}, g);
+    put(g, ch, x, y, 160);
     let done = false;
     g.addEventListener("click", () => {
       if (done) return;
       done = true;
       chip.className = "got"; got++;
-      ring.setAttribute("stroke", "#e4572e");
+      ring.setAttribute("stroke", "#64869e");
       if (got === wanted.length) win();
     });
   });
@@ -213,12 +223,18 @@ $("zoom").onclick = () => setZoom(!wide);
 document.querySelectorAll(".back").forEach(b => b.onclick = () => show("home"));
 $("leave").onclick = () => show("home");
 $("again").onclick = () => show(mode);
-$("calm").onclick = () => calmUntil = performance.now() + 6000;
 $("wide").onclick = () => setMeadow(!zoomedOut);
 $("hint").onclick = () => {
   setMeadow(false);
+  
   const [x, y] = lucky.getAttribute("transform").match(/-?[\d.]+/g).map(Number), m = $("meadow");
   m.scrollTo({left:x - m.clientWidth/2, top:y - m.clientHeight/2, behavior:"smooth"});
   lucky.classList.remove("hint"); lucky.getBoundingClientRect(); lucky.classList.add("hint");
 };
 showCount();
+$("lang").onclick = () => {
+  lang = lang === "en" ? "zh" : "en";
+  document.querySelectorAll("[data-zh]").forEach(e => e.textContent = e.dataset[lang]);
+  $("lang").textContent = lang === "en" ? "中文" : "EN";
+  showCount();
+};

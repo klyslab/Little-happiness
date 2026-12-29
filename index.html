@@ -10,31 +10,32 @@
 <body>
 <main>
 <section id="home">
-  <h1>Little Happiness</h1>
-  <button class="card" id="goClover"><span>♡♡♡♡</span><b class="label">Garden: catch a four-leaf clover</b></button>
-  <button class="card night-card" id="goFire"><span>☆</span><b class="label">Firefly: Finding Light in the Dark</b></button>
-  <button class="card" id="goSeek"><span>ʕ•ᴥ•ʔ</span><b class="label">Animals: Find 5 Animals</b></button>
+  <h1 data-en="Little Happiness" data-zh="尋找小確幸">Little Happiness</h1>
+  <button class="card" id="goClover"><span>♡♡♡♡</span><b class="label" data-en="Garden: catch a four-leaf clover" data-zh="花園：找四葉草">Garden: catch a four-leaf clover</b></button>
+  <button class="card night-card" id="goFire"><span>☆</span><b class="label" data-en="Firefly: Finding Light in the Dark" data-zh="螢火蟲：在黑暗中尋找光">Firefly: Finding Light in the Dark</b></button>
+  <button class="card" id="goSeek"><span>ʕ•ᴥ•ʔ</span><b class="label" data-en="Animals: Find 5 Animals" data-zh="動物：尋找五隻動物">Animals: Find 5 Animals</b></button>
   <p id="count"></p>
+  <button id="lang">中文</button>
 </section>
 
 <section id="clover" hidden>
-  <div class="bar"><button class="back">← Back</button><b>Garden</b><span><button id="wide">View All</button> <button id="hint">Hint</button></span></div>
+  <div class="bar"><button class="back" data-en="← Back" data-zh="← 返回">← Back</button><b data-en="Garden" data-zh="花園">Garden</b><span><button id="wide" data-en="View All" data-zh="睇全圖">View All</button> <button id="hint" data-en="Hint" data-zh="提示">Hint</button></span></div>
   <div id="goal"><svg viewBox="-26 -26 52 52" width="48" height="48" aria-label="Goal: Four-Leaf Clover"></svg></div>
   <div id="meadow"><svg id="field" viewBox="0 0 1800 2200" aria-label="Large Meadow with a Four-Leaf Clover"></svg></div>
-  <p class="sub" style="margin-top:10px;font-size:14px">Find the four-leaf clover in the grass, drag the image to search</p>
+  <p class="sub" style="margin-top:10px;font-size:14px" data-en="Find the four-leaf clover in the grass, drag the image to search" data-zh="在草叢中找到四葉草，拖動圖片來尋找">Find the four-leaf clover in the grass, drag the image to search</p>
 </section>
 
 <section id="fire" hidden>
-  <div class="bar"><button class="back">← Back</button><b>Firefly</b><button id="calm">Calm Down</button></div>
+  <div class="bar"><button class="back" data-en="← Back" data-zh="← 返回">← Back</button><b data-en="Firefly" data-zh="螢火蟲">Firefly</b><span style="width:80px"></span></div>
   <div id="sky"></div>
-  <p class="sub" style="margin-top:10px;font-size:14px">They twinkle and flicker, aim carefully and click!</p>
+  <p class="sub" style="margin-top:10px;font-size:14px" data-en="They twinkle and flicker, aim carefully and click!" data-zh="它們閃爍不定，仔細瞄準再點擊！">They twinkle and flicker, aim carefully and click!</p>
 </section>
 
 <section id="seek" hidden>
-  <div class="bar"><button class="back">← Back</button><b>Find 5 Animals</b><button id="zoom">View All</button></div>
+  <div class="bar"><button class="back" data-en="← Back" data-zh="← 返回">← Back</button><b data-en="Find 5 Animals" data-zh="尋找五隻動物">Find 5 Animals</b><button id="zoom" data-en="View All" data-zh="睇全圖">View All</button></div>
   <div id="targets"></div>
   <div id="scroller"><svg id="park" viewBox="0 0 1800 2200" aria-label="Many Small Animals"></svg></div>
-  <p class="sub" style="margin-top:10px;font-size:14px">Above 5 animals are hidden in the park, drag the image to search</p>
+  <p class="sub" style="margin-top:10px;font-size:14px" data-en="Above 5 animals are hidden in the park, drag the image to search" data-zh="上面五隻動物隱藏在公園裡，拖動圖片來尋找">Above 5 animals are hidden in the park, drag the image to search</p>
 </section>
 
 <div id="veil" hidden>
@@ -42,8 +43,8 @@
     <p>You found a little happiness!</p>
     <div id="icon"></div>
     <p id="msg"></p>
-    <button id="again">Find Again</button>
-    <button id="leave">Return to Home</button>
+    <button id="again" data-en="Find Again" data-zh="再搵一次">Find Again</button>
+    <button id="leave" data-en="Return to Home" data-zh="返回首頁">Return to Home</button>
   </div>
 </div>
 </main>

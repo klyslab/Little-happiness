@@ -69,28 +69,19 @@ h1{font-size:28px;margin:24px 0 6px;letter-spacing:2px}
 .c .in{transform-box:fill-box;transform-origin:center}
 .c.shake .in{animation:shake .4s}
 @keyframes shake{25%{transform:rotate(14deg)}75%{transform:rotate(-14deg)}}
+
 #sky{position:relative;
     height:500px;
     border-radius:24px;
     overflow:hidden;
-    background:#0b1028 url("images/night.png") center/cover;;
+    background:#0b1028 url("images/night.png") center/cover;
     touch-action:manipulation}
 .fly{position:absolute;
-    left:0;
-    top:0;
-    width:56px;
-    height:56px;
-    padding:0;
-    background:none;
-    box-shadow:none}
+    left:0;top:0;width:56px;
+    height:56px;padding:0;background:none;box-shadow:none}
 .fly::after{content:"";
-    position:absolute;
-    left:24px;
-    top:24px;
-    width:8px;
-    height:8px;
-    border-radius:50%;
-    background:#f7ff9a;
+    position:absolute;left:24px;top:24px;width:8px;height:8px;
+    border-radius:50%;background:#f7ff9a;
     box-shadow:0 0 12px 6px #e6ff6a99,0 0 34px 14px #d8ff5a44;
     opacity:var(--o,0)}
 #targets{display:flex;justify-content:center;gap:8px;margin-bottom:10px}
@@ -140,7 +131,7 @@ h1{font-size:28px;margin:24px 0 6px;letter-spacing:2px}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 
 #goClover{background:url("images/garden.png") center 30% /cover}
-#goFire{background:url("images/night.png") center/cover}
+#goFire{background:url("images/night.png") center/auto 115%;}
 #goSeek{background:url("images/park.png") center 30% /cover}
 
 #goClover,#goSeek{font-family:Georgia, 'Times New Roman', Times, serif}
@@ -159,3 +150,9 @@ h1{font-size:28px;margin:24px 0 6px;letter-spacing:2px}
 .bar span{display:flex;gap:6px}
 .bar button{padding:8px 10px}
 .bar button,.bar b{white-space:nowrap}
+
+#lang{position:fixed;
+    top:20px;
+    right:70px;
+    padding:6px 14px;
+    font: size 18px;}
