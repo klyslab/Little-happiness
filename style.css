@@ -159,3 +159,4 @@ h1{font-size:28px;margin:24px 0 6px;letter-spacing:2px}
 
 #park image, #park g text{filter:drop-shadow(0 8px 8px rgba(0,0,0,.35))}
 #park > image:first-of-type{filter:none}
+#msg{white-space:pre-line}

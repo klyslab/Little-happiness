@@ -22,7 +22,7 @@ const gifts = [
   ["", "'As long as you try your best, that's good enough.'",""],
   ["", "'Even if there is a 99.9% chance it is impossible, still believe in the 0.1% possibility.'",""],
   ["", "'Behind every cloud, the sun is still shining.'",""],
-  ["", "'Give you a biggg hug! ⊂(˶> ᵕ <˶)⊃'","俾你一個大大的抱抱! ⊂(˶> ᵕ <˶)⊃"],
+  ["", "'Give you a biggg hug!\n⊂(˶> ᵕ <˶)⊃'","俾你一個大大的抱抱!\n⊂(˶> ᵕ <˶)⊃"],
 ];
 const $ = id => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
